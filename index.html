@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>Portfolio Website</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-soft: #f5f5f7;
+      --primary: #111827;
+      --accent: #2563eb;
+      --accent-soft: #dbeafe;
+      --text-main: #111827;
+      --text-muted: #6b7280;
+      --border-subtle: #e5e7eb;
+      --radius-xl: 22px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+        sans-serif;
+      background: var(--bg);
+      color: var(--text-main);
+      line-height: 1.7;
+    }
+
+    .max-width {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ---------- Header / Nav ---------- */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(229, 231, 235, 0.7);
+    }
+
+    .nav-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      font-size: 13px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      color: var(--text-muted);
+      border: 1px solid transparent;
+      transition: background 0.2s, border-color 0.2s, color 0.2s,
+        transform 0.1s;
+    }
+
+    nav a:hover {
+      background: var(--bg-soft);
+      border-color: var(--border-subtle);
+      color: var(--text-main);
+      transform: translateY(-1px);
+    }
+
+    nav a.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+    }
+
+    /* ---------- Floating Print Button (PDF) ---------- */
+    .print-btn {
+      position: fixed;
+      top: 16px;
+      right: 22px;
+      z-index: 80;
+      height: 34px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: #ffffff;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.14);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-main);
+      gap: 6px;
+      transition: background 0.2s, transform 0.1s, box-shadow 0.1s,
+        border-color 0.2s;
+    }
+
+    .print-btn svg {
+      flex-shrink: 0;
+    }
+
+    .print-btn:hover {
+      background: #f3f4ff;
+      border-color: var(--accent-soft);
+      transform: translateY(-1px);
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.2);
+    }
+
+    .print-btn:active {
+      transform: translateY(0);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16);
+    }
+
+    /* ---------- Section base ---------- */
+    section {
+      padding: 70px 0;
+    }
+
+    section h2 {
+      font-size: 24px;
+      margin-bottom: 24px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    section h2 span {
+      width: 48px;
+      height: 1px;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    /* ---------- Hero / Home ---------- */
+    #home {
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .hero-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 40px;
+      align-items: center;
+    }
+
+    /* Left */
+    .hero-kicker {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      font-size: 34px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      margin-bottom: 8px;
+    }
+
+    .hero-title span {
+      color: var(--accent);
+    }
+
+    .hero-subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 26px;
+    }
+
+    .btn-solid,
+    .btn-ghost {
+      font-size: 13px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: background 0.2s, color 0.2s, transform 0.1s,
+        box-shadow 0.1s;
+    }
+
+    .btn-solid {
+      background: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 10px 25px rgba(37, 99, 235, 0.35);
+    }
+
+    .btn-solid:hover {
+      background: #1d4ed8;
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--accent);
+      border-color: var(--border-subtle);
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg-soft);
+      transform: translateY(-1px);
+    }
+
+    .info-card {
+      margin-top: 10px;
+      background: linear-gradient(135deg, #ffffff, #f9fafb);
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+      overflow: hidden;
+    }
+
+    .info-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .info-table th,
+    .info-table td {
+      padding: 10px 16px;
+      text-align: left;
+    }
+
+    .info-table th {
+      width: 130px;
+      color: var(--text-muted);
+      font-weight: 500;
+      border-bottom: 1px solid rgba(229, 231, 235, 0.9);
+      background: rgba(249, 250, 251, 0.8);
+    }
+
+    .info-table td {
+      border-bottom: 1px solid rgba(229, 231, 235, 0.6);
+    }
+
+    .info-table tr:last-child th,
+    .info-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Right */
+    .hero-photo-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .hero-photo-card {
+      background: linear-gradient(135deg, #ffffff, #f9fafb);
+      border-radius: 20px;
+      padding: 18px 20px 14px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.18);
+      text-align: center;
+    }
+
+    .hero-photo-card img {
+      width: 190px;
+      height: 230px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 1px solid #e5e7eb;
+      background: #f9fafb;
+      margin-bottom: 10px;
+    }
+
+    .hero-photo-card h3 {
+      font-size: 15px;
+      margin-bottom: 3px;
+      font-weight: 600;
+    }
+
+    .hero-photo-card p {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* ---------- About ---------- */
+    #about {
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .about-card {
+      background: #ffffff;
+      border-radius: var(--radius-xl);
+      padding: 24px 22px;
+      border: 1px solid var(--border-subtle);
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.04);
+      font-size: 14px;
+      white-space: pre-line;
+    }
+
+    /* ---------- Skills ---------- */
+    #skills {
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 18px;
+    }
+
+    .skills-card {
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      padding: 16px 16px 14px;
+      background: #ffffff;
+    }
+
+    .skills-card h3 {
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .skills-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: #f9fafb;
+      color: var(--text-main);
+    }
+
+    .tag.primary {
+      border-color: var(--accent-soft);
+      background: #eff6ff;
+      color: var(--accent);
+    }
+
+    /* ---------- Projects ---------- */
+    #projects {
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .projects-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .projects-header-text {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .project-card {
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-subtle);
+      background: #ffffff;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+      transition: transform 0.15s ease, box-shadow 0.15s ease,
+        border-color 0.15s ease;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.12);
+      border-color: rgba(37, 99, 235, 0.3);
+    }
+
+    .project-thumb {
+      position: relative;
+      overflow: hidden;
+      background: #0f172a;
+    }
+
+    .project-thumb img {
+      width: 100%;
+      display: block;
+      height: 160px;
+      object-fit: cover;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+      opacity: 0.96;
+    }
+
+    .project-card:hover .project-thumb img {
+      transform: scale(1.03);
+      opacity: 1;
+    }
+
+    .project-body {
+      padding: 14px 16px 14px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .project-title {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .project-meta {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+    }
+
+    .project-desc {
+      font-size: 13px;
+      color: var(--text-main);
+    }
+
+    .project-tags {
+      margin-top: 4px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .project-footer {
+      padding: 10px 16px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 12px;
+    }
+
+    .project-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill-link {
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      text-decoration: none;
+      font-size: 11px;
+      color: var(--text-muted);
+      transition: background 0.2s, border-color 0.2s, color 0.2s;
+    }
+
+    .pill-link:hover {
+      border-color: var(--accent-soft);
+      background: #eff6ff;
+      color: var(--accent);
+    }
+
+    .project-status {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* ---------- Contact ---------- */
+    .contact-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 24px;
+    }
+
+    .contact-box {
+      border-radius: var(--radius-xl);
+      border: 1px solid var(--border-subtle);
+      padding: 18px 18px 16px;
+      background: #ffffff;
+      font-size: 14px;
+      box-shadow: 0 14px 32px rgba(15, 23, 42, 0.05);
+    }
+
+    .contact-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .contact-value {
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    form label {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 13px;
+    }
+
+    form input,
+    form textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      font-size: 13px;
+      margin-bottom: 10px;
+      outline: none;
+      transition: border 0.15s, box-shadow 0.15s;
+    }
+
+    form input:focus,
+    form textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+
+    textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    #contact-msg {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* ---------- Footer ---------- */
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 18px 0 24px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 40px;
+    }
+
+    /* ---------- Print (A4 PDF style) ---------- */
+    @page {
+      size: A4;
+      margin: 15mm;
+    }
+
+    @media print {
+      header,
+      .print-btn,
+      form,
+      #contact-msg {
+        display: none !important;
+      }
+
+      body {
+        background: #ffffff;
+      }
+
+      section {
+        padding: 10px 0 18px 0;
+        page-break-inside: avoid;
+      }
+
+      .max-width {
+        max-width: 100%;
+        padding: 0;
+      }
+
+      footer {
+        font-size: 10px;
+        margin-top: 10px;
+        border-top: 1px solid #dddddd;
+      }
+
+      a {
+        text-decoration: none;
+        color: #111827;
+      }
+
+      /* --- Print 전용 레이아웃 조정 --- */
+      #home {
+        position: relative;
+      }
+
+      /* 텍스트 영역이 사진 아래로 안 들어가도록 오른쪽 여백 */
+      .hero-layout {
+        display: block;
+      }
+
+      .hero-layout > div:first-child {
+        padding-right: 150px;
+      }
+
+      .hero-photo-wrap {
+        position: absolute;
+        top: 0;
+        right: 0;
+        justify-content: flex-end;
+      }
+
+      .hero-photo-card {
+        background: transparent;
+        border: none;
+        box-shadow: none;
+        padding: 0;
+      }
+
+      .hero-photo-card img {
+        width: 120px;
+        height: 150px;
+        border-radius: 6px;
+        border: 1px solid #d1d5db;
+      }
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 860px) {
+      .hero-layout,
+      .contact-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-photo-wrap {
+        margin-top: 24px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-container {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating PDF/Print Button -->
+  <button
+    class="print-btn"
+    onclick="window.print()"
+    title="포트폴리오를 A4 PDF로 저장 / 인쇄하기"
+  >
+    <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d="M12 3v12"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+      />
+      <path
+        d="M7 11l5 5 5-5"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+      <rect
+        x="4" y="17" width="16" height="3" rx="1.5"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+      />
+    </svg>
+    PDF
+  </button>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <div class="logo">TUVSHIN<span>.PORTFOLIO</span></div>
+      <nav>
+        <ul>
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#about" class="nav-link">자기소개서</a></li>
+          <li><a href="#skills" class="nav-link">Skills</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Home / Hero -->
+  <section id="home">
+    <div class="max-width hero-layout">
+      <!-- Left -->
+      <div>
+        <div class="hero-kicker">Front-end · Web Developer</div>
+        <div class="hero-title">
+          <span>투브신</span>
+        </div>
+        <div class="hero-subtitle">
+            인하공업전문대학 컴퓨터정보공학과에 재학 중인 주니어 개발자입니다.            
+        </div>
+
+        <div class="hero-actions">
+          <a href="#projects" class="btn-solid">View Projects</a>
+          <a href="#contact" class="btn-ghost">Contact Me</a>
+        </div>
+
+        <div class="info-card">
+          <table class="info-table">
+            <tr>
+              <th>이름 (Name)</th>
+              <td>투브신(Tuvshintugs Enkhtuvshin)</td>
+            </tr>
+            <tr>
+              <th>생년월일 (Birth)</th>
+              <td>2003.06.10</td>
+            </tr>
+            <tr>
+              <th>전화번호 (Phone)</th>
+              <td>010-8246-9396</td>
+            </tr>
+            <tr>
+              <th>이메일 (Email)</th>
+              <td>tuvshoo.enkule@gmail.com</td>
+            </tr>
+            <tr>
+              <th>주소 (Address)</th>
+              <td>인천 미추홀구 인주대로 224번길 32-10</td>
+            </tr>
+            <tr>
+              <th>학력 (Education)</th>
+              <td>인하공업전문대학 컴퓨터정보공학과 재학</td>
+            </tr>
+            <tr>
+              <th>관심분야</th>
+              <td>웹 프론트엔드, AI 응용 서비스</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- Right -->
+      <div class="hero-photo-wrap">
+        <div class="hero-photo-card">
+          <img src="my-photo.JPG" alt="Profile Photo" />
+          <h3>Tuvshintugs Enkhtuvshin</h3>
+          <p>Junior Developer</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="max-width">
+      <h2><span></span>자기소개서</h2>
+      <div class="about-card">
+        안녕하세요. 몽골에서 온 투브신입니다. 현재 인하공업전문대학 컴퓨터정보공학과에 재학 중이며, 한국에서 생활한 지 4년이 되었습니다. 혼자 유학 생활을 하면서 스스로 문제를 해결하는 법을 배우고, 새로운 환경에 빠르게 적응하며, 어려움을 견디는 힘을 기를 수 있었습니다. 이 경험들은 저를 더욱 독립적이고 책임감 있는 사람으로 성장시켰습니다.
+        제가 개발에 관심을 가지게 된 이유는 문제를 해결했을 때 느껴지는 강한 성취감 때문입니다. 코딩하다가 막히더라도 시간이 얼마나 오래 걸리든 끝까지 파고들며 해결하려고 합니다. 그리고 마침내 코드가 제대로 동작하는 순간의 만족감은 개발을 계속 하고 싶게 만드는 가장 큰 이유입니다. 특히 프론트엔드 개발에서는 제가 만든 화면이 실제로 눈앞에 구현되는 과정이 매우 즐겁고 뿌듯합니다.
+        Android + Firebase 프로젝트, JSP 기반 게시판, Java 연습 프로젝트 등 다양한 작업을 통해 프론트엔드뿐 아니라 백엔드 기초 역량도 함께 쌓아가고 있습니다. 아직 주니어 단계이지만, 꾸준히 배우고자 하는 의지와 끝까지 해내는 끈기를 가지고 성장하고 있습니다.
+        앞으로는 한국 기업에서 실무 경험을 쌓고 더 많은 기술과 지식을 배우며 성장하고 싶습니다. 유용하고 의미 있는 서비스를 만들어 사용자에게 좋은 경험을 줄 수 있는 개발자로 발전해 나가는 것이 저의 목표입니다.
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills -->
+  <section id="skills">
+    <div class="max-width">
+      <h2><span></span>Skills</h2>
+      <div class="skills-grid">
+  
+        <!-- Programming Languages -->
+        <div class="skills-card">
+          <h3>Programming Languages</h3>
+          <div class="skills-tags">
+            <span class="tag primary">C</span>
+            <span class="tag primary">C++</span>
+            <span class="tag primary">Python</span>
+            <span class="tag primary">Java</span>
+            <span class="tag">PHP</span>
+          </div>
+        </div>
+  
+        <!-- Front-end -->
+        <div class="skills-card">
+          <h3>Front-end</h3>
+          <div class="skills-tags">
+            <span class="tag primary">HTML5</span>
+            <span class="tag primary">CSS3</span>
+            <span class="tag primary">JavaScript</span>
+            <span class="tag">jQuery</span>
+            <span class="tag">Ajax</span>
+          </div>
+        </div>
+  
+        <!-- Back-end -->
+        <div class="skills-card">
+          <h3>Back-end / Web</h3>
+          <div class="skills-tags">
+            <span class="tag primary">JSP / Servlet</span>
+            <span class="tag">PHP</span>
+            <span class="tag">JSON / XML</span>
+            <span class="tag">API Integration</span>
+          </div>
+        </div>
+  
+        <!-- Database -->
+        <div class="skills-card">
+          <h3>Database</h3>
+          <div class="skills-tags">
+            <span class="tag primary">MySQL</span>
+            <span class="tag">DB Design</span>
+          </div>
+        </div>
+  
+        <!-- Tools -->
+        <div class="skills-card">
+          <h3>Tools</h3>
+          <div class="skills-tags">
+            <span class="tag">VS Code</span>
+            <span class="tag">Git / GitHub</span>
+            <span class="tag">Chrome DevTools</span>
+          </div>
+        </div>
+  
+      </div>
+    </div>
+  </section>
+  
+
+  <!-- Projects -->
+  <section id="projects">
+    <div class="max-width">
+      <div class="projects-header">
+        <h2><span></span>Projects</h2>
+        <div class="projects-header-text">
+          실제로 GitHub에 업로드한 프로젝트들입니다.
+          각 카드를 클릭하면 해당 GitHub 저장소로 이동합니다.
+        </div>
+      </div>
+  
+      <div class="projects-grid">
+        <!-- Project 1: EcoTrack Android -->
+        <a class="project-card" href="https://github.com/EnkhtuvshinT/eco-track-android" target="_blank">
+          <div class="project-thumb">
+            <img src="eco track.png" alt="EcoTrack Android Screenshot" />
+          </div>
+          <div class="project-body">
+            <div class="project-title">EcoTrack · Eco-friendly Check-in App</div>
+            <div class="project-meta">Android · Java · Firebase</div>
+            <p class="project-desc">
+              주변의 친환경 장소를 지도에서 확인하고 체크인할 수 있는 Android 앱입니다.
+              Firebase Realtime Database와 Google Maps API를 활용하여 장소 등록과 조회 기능을 구현했습니다.
+            </p>
+            <div class="project-tags">
+              <span class="tag primary">Android Studio</span>
+              <span class="tag primary">Java</span>
+              <span class="tag">Firebase</span>
+            </div>
+          </div>
+          <div class="project-footer">
+            <div class="project-links">
+              <span class="pill-link">View on GitHub</span>
+            </div>
+            <div class="project-status">Course Project</div>
+          </div>
+        </a>
+  
+        <!-- Project 2: Bulletin Board JSP -->
+        <a class="project-card" href="https://github.com/EnkhtuvshinT/bulletin-board-jsp" target="_blank">
+          <div class="project-thumb">
+            <img src="bulletin-board.png" alt="Bulletin Board JSP Screenshot" />
+          </div>
+          <div class="project-body">
+            <div class="project-title">Bulletin Board · JSP Web App</div>
+            <div class="project-meta">JSP · HTML · CSS</div>
+            <p class="project-desc">
+              글 목록, 상세 보기, 작성, 수정, 삭제 기능을 갖춘 기본 게시판 웹 애플리케이션입니다.
+              JSP와 CSS로 화면을 구성하고, MVC 패턴을 연습하기 위한 프로젝트입니다.
+            </p>
+            <div class="project-tags">
+              <span class="tag primary">JSP</span>
+              <span class="tag">HTML / CSS</span>
+            </div>
+          </div>
+          <div class="project-footer">
+            <div class="project-links">
+              <span class="pill-link">View on GitHub</span>
+            </div>
+            <div class="project-status">Course Project</div>
+          </div>
+        </a>
+  
+        <!-- Project 3: Java Practice Project -->
+        <a class="project-card" href="https://github.com/EnkhtuvshinT/java-project" target="_blank">
+          <div class="project-thumb">
+            <img src="java project.png" alt="Java Project Screenshot" />
+          </div>
+          <div class="project-body">
+            <div class="project-title">Java Project · Practice</div>
+            <div class="project-meta">Java · Object-Oriented Programming</div>
+            <p class="project-desc">
+              Java 문법과 객체지향 프로그래밍 개념을 연습하기 위한 프로젝트입니다.
+              클래스, 상속, 컬렉션 등을 활용하여 간단한 기능들을 구현했습니다.
+            </p>
+            <div class="project-tags">
+              <span class="tag primary">Java</span>
+              <span class="tag">OOP</span>
+            </div>
+          </div>
+          <div class="project-footer">
+            <div class="project-links">
+              <span class="pill-link">View on GitHub</span>
+            </div>
+            <div class="project-status">Practice Project</div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>  
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="max-width">
+      <h2><span></span>Contact</h2>
+      <div class="contact-layout">
+        <div class="contact-box">
+          <div class="contact-label">Email</div>
+          <div class="contact-value">tuvshoo.enkule@gmail.com</div>
+
+          <div class="contact-label">Phone</div>
+          <div class="contact-value">010-8246-9396</div>
+
+          <div class="contact-label">GitHub</div>
+          <div class="contact-value">
+            <a href="https://github.com/EnkhtuvshinT" target="_blank" style="color:#2563eb; text-decoration:none;">
+              github.com/EnkhtuvshinT
+            </a>
+          </div>
+
+          <div class="contact-label">현재 상태</div>
+          <div class="contact-value">인하공업전문대학 컴퓨터정보공학과 재학</div>
+
+          <p>
+            웹 프론트엔드, Android 앱, AI 기반 서비스 등
+            다양한 프로젝트를 경험하고 있습니다.
+            협업 제안이나 포트폴리오 관련 문의가 있다면 편하게 연락 주세요.
+          </p>
+        </div>
+
+        <div class="contact-box">
+          <form onsubmit="return fakeSend(event)">
+            <label for="name">Name</label>
+            <input id="name" type="text" placeholder="Your name" required />
+
+            <label for="email">Email</label>
+            <input id="email" type="email" placeholder="Your email" required />
+
+            <label for="message">Message</label>
+            <textarea id="message" placeholder="Write your message..." required></textarea>
+
+            <button type="submit" class="btn-solid">Send Message</button>
+            <p id="contact-msg"></p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 Tuvshintugs Enkhtuvshin. All rights reserved.
+  </footer>
+
+  <script>
+    // Nav active (click)
+    const navLinks = document.querySelectorAll(".nav-link");
+    navLinks.forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.forEach(l => l.classList.remove("active"));
+        link.classList.add("active");
+      });
+    });
+
+    // Nav active (scroll)
+    const sections = document.querySelectorAll("section");
+    window.addEventListener("scroll", () => {
+      const scrollPos = window.scrollY + 150;
+      sections.forEach(sec => {
+        const top = sec.offsetTop;
+        const bottom = top + sec.offsetHeight;
+        const id = sec.getAttribute("id");
+        if (scrollPos >= top && scrollPos < bottom) {
+          navLinks.forEach(a => {
+            a.classList.toggle("active", a.getAttribute("href") === "#" + id);
+          });
+        }
+      });
+    });
+
+    // Contact fake submit
+    function fakeSend(e) {
+      e.preventDefault();
+      const msg = document.getElementById("contact-msg");
+      msg.textContent =
+        "메시지가 전송된 것으로 처리되었습니다. (데모용이며 실제 메일 전송은 구현하지 않았습니다.)";
+      return false;
+    }
+  </script>
+</body>
+</html>
